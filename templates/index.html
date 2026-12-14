@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Data Manager</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#202b3c}
+header{background:linear-gradient(120deg,#2457a7,#5488d8);color:white;padding:28px 6%;text-align:center}
+header h1{margin:0 0 8px}header p{margin:0;opacity:.9}main{max-width:1100px;margin:28px auto;padding:0 18px}
+.panel{background:white;border-radius:14px;padding:24px;margin-bottom:22px;box-shadow:0 5px 18px #1b376010}
+h2{margin-top:0;color:#244d87}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{font-size:13px;font-weight:bold;display:block;margin-bottom:6px}
+input{width:100%;padding:11px;border:1px solid #ccd5e3;border-radius:7px;font-size:14px}
+button,.link{display:inline-block;background:#2457a7;color:white;border:0;border-radius:7px;padding:11px 17px;text-decoration:none;cursor:pointer;font-weight:bold;margin:14px 8px 0 0}
+.link.alt{background:#16846b}table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid #e5eaf1;text-align:left}th{background:#edf3fc}
+.table-wrap{overflow-x:auto}.message{padding:11px;border-radius:7px;margin-bottom:14px}
+.success{background:#e4f7ed;color:#17633b}.error{background:#ffe9e9;color:#9b2424}
+</style></head>
+<body>
+<header><h1>Student Data Manager</h1><p>Shared student database with CSV and JSON export</p></header>
+<main>
+<section class="panel"><h2>Add Student Record</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% for category, message in messages %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}
+{% endwith %}
+<form method="POST"><div class="grid">
+<div><label>Student ID</label><input name="student_id" required></div>
+<div><label>Student Name</label><input name="student_name" required></div>
+<div><label>Age</label><input type="number" name="age" min="1" max="100" required></div>
+<div><label>Department</label><input name="department" required></div>
+<div><label>Email</label><input type="email" name="email" required></div>
+<div><label>Phone Number</label><input name="phone" required></div>
+<div><label>CGPA (0–10)</label><input type="number" name="cgpa" min="0" max="10" step="0.01" required></div>
+<div><label>Study Hours per Day</label><input type="number" name="study_hours" min="0" step="0.5" required></div>
+<div><label>Attendance Percentage</label><input type="number" name="attendance" min="0" max="100" step="0.1" required></div>
+<div><label>Year of Study</label><input type="number" name="year" min="1" max="6" required></div>
+</div><button type="submit">Save Record</button></form></section>
+<section class="panel"><h2>Export Database</h2>
+<a class="link" href="{{ url_for('export_csv') }}">Download CSV</a>
+<a class="link alt" href="{{ url_for('export_json') }}">Download JSON</a></section>
+<section class="panel"><h2>Stored Student Records ({{ students|length }})</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Student ID</th><th>Name</th><th>Age</th><th>Department</th><th>Email</th><th>Phone</th><th>CGPA</th><th>Study Hours</th><th>Attendance</th><th>Year</th>
+</tr></thead><tbody>
+{% for s in students %}<tr><td>{{ s.student_id }}</td><td>{{ s.student_name }}</td><td>{{ s.age }}</td><td>{{ s.department }}</td><td>{{ s.email }}</td><td>{{ s.phone }}</td><td>{{ s.cgpa }}</td><td>{{ s.study_hours }}</td><td>{{ s.attendance }}</td><td>{{ s.year }}</td></tr>
+{% else %}<tr><td colspan="10">No records added yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+</main></body></html>
