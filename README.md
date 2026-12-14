@@ -13,7 +13,7 @@
 pip install -r requirements.txt
 python app.py
 ```
-Open http://127.0.0.1:5000
+Open https://student-data-manager-tqua.onrender.com/
 
 ## Deploy on Render
 1. Push this folder to a GitHub repository.
